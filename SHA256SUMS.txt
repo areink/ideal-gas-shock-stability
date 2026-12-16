@@ -1,0 +1,2 @@
+a153271f1f6100dbd38cb10d0c7bd1104b658e9c5a2ffce27b398af7261a7c2a  manuscript.pdf
+a36974eb140c14175b259dbe0c321947a8faa1015c39cdfc67ce5801e262aaf9  verification-v1.0.0.zip
