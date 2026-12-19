@@ -5,6 +5,8 @@ Project initiated by **Zizhuo Wang** · Preprint v1.0.0 · December 2026
 
 [Paper and appendices](manuscript.pdf) · [Download verification ZIP](https://github.com/areink/ideal-gas-shock-stability/releases/download/v1.0.0/verification-v1.0.0.zip) · [Release v1.0.0](https://github.com/areink/ideal-gas-shock-stability/releases/tag/v1.0.0) · [Checksums](SHA256SUMS.txt)
 
+> **Correction notice for [v1.0.0](https://github.com/areink/ideal-gas-shock-stability/releases/tag/v1.0.0).** Both sufficiency tests in Proposition 20.3 fail for finite shocks with positive endstates. The v1.0.0 proofs of Theorems 20.1 and 20.2 require replacement, and Lemma B.3 needs a restriction on its input. The spectral argument uses the restricted form of B.3 and does not rely on §20. See the [errata](ERRATA.md), [exact counterexamples and replacement proofs](Proposition-20.3.pdf) and [reproduction files](errata-v1.0.0.zip). The manuscript remains a candidate proof open to review.
+
 This draft is open for independent review. It proposes a computer-assisted proof of one-dimensional spectral stability for a single smooth, nonconstant Lax shock of family 1 or 3 in the Navier–Stokes–Fourier equations for a calorically perfect ideal gas. The shock can have any finite strength. The material coefficients are positive constants, and both endstates have positive specific volume and temperature.
 
 For the linearized operator $L_S$ about the profile $S$ on $L^2(\mathbb R;\mathbb C^3)$ with domain $H^1\times H^2\times H^2$, the proposed spectral conclusions are
