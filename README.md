@@ -1,76 +1,82 @@
 # Spectral stability of viscous ideal-gas shocks of arbitrary strength
 
 **An AI-generated candidate proof**  
-Project initiated by **Zizhuo Wang** · Preprint v1.0.0 · December 2026
+Project initiated by **Zizhuo Wang** · Preprint v1.1.0 · December 2026
 
-[Paper and appendices](manuscript.pdf) · [Download verification ZIP](https://github.com/areink/ideal-gas-shock-stability/releases/download/v1.0.0/verification-v1.0.0.zip) · [Release v1.0.0](https://github.com/areink/ideal-gas-shock-stability/releases/tag/v1.0.0) · [Checksums](SHA256SUMS.txt)
+[Paper and appendices](manuscript.pdf) · [Verification ZIP](verification-v1.1.0.zip) · [Checksums](SHA256SUMS.txt) · [Release v1.1.0](https://github.com/areink/ideal-gas-shock-stability/releases/tag/v1.1.0) · [Changes](CHANGELOG.md)
 
-> **Correction notice for [v1.0.0](https://github.com/areink/ideal-gas-shock-stability/releases/tag/v1.0.0).** Both sufficiency tests in Proposition 20.3 fail for finite shocks with positive endstates. The v1.0.0 proofs of Theorems 20.1 and 20.2 require replacement, and Lemma B.3 needs a restriction on its input. The spectral argument uses the restricted form of B.3 and does not rely on §20. See the [errata](ERRATA.md), [exact counterexamples and replacement proofs](Proposition-20.3.pdf) and [reproduction files](errata-v1.0.0.zip). The manuscript remains a candidate proof open to review.
+> **Correction to v1.0.0.** Both sufficiency tests in the original Proposition 20.3 admit counterexamples at finite shock strength. Section 20 now gives a different criterion and new proofs of the upper bounds in Theorems 20.1 and 20.2. The spectral proof in Section 17 uses none of Section 20. Lemma B.3 now explicitly requires a nonnegative input lower bound.
+>
+> [Original release](https://github.com/areink/ideal-gas-shock-stability/releases/tag/v1.0.0) · [Original paper](https://github.com/areink/ideal-gas-shock-stability/blob/e3e5d383e13dd4700854999e52c8c0b471596992/manuscript.pdf) · [Errata](ERRATA.md) · [Exact counterexamples](Proposition-20.3.pdf) · [Errata checks](CHECKS.md)
 
-This draft is open for independent review. It proposes a computer-assisted proof of one-dimensional spectral stability for a single smooth, nonconstant Lax shock of family 1 or 3 in the Navier–Stokes–Fourier equations for a calorically perfect ideal gas. The shock can have any finite strength. The material coefficients are positive constants, and both endstates have positive specific volume and temperature.
+## Problem and scope
 
-For the linearized operator $L_S$ about the profile $S$ on $L^2(\mathbb R;\mathbb C^3)$ with domain $H^1\times H^2\times H^2$, the proposed spectral conclusions are
+This preprint proposes a computer-assisted proof for a single smooth, nonconstant Lax shock of family 1 or 3 in the one-dimensional Navier–Stokes–Fourier equations for a calorically perfect ideal gas. The strength may be arbitrarily large but finite. The four material coefficients are positive constants with no restrictions on their ratios. The profile and both endstates have positive specific volume and temperature.
+
+Let $L_S$ denote the linearization about $S$ on $L^2(\mathbb R;\mathbb C^3)$ with domain $H^1\times H^2\times H^2$. The proposed conclusions of the main theorem and Theorem 17.1 together include
 
 $$
-\sigma(L_S)\cap\{\lambda\in\mathbb C:\operatorname{Re}\lambda\geq 0\}=\{0\},
+\sigma(L_S)\cap\{\lambda\in\mathbb{C}:\operatorname{Re}\lambda\geq 0\}=\{0\},
 \qquad
 \ker L_S = \mathbb C S',
 \qquad
-S'\notin\operatorname{Ran}L_S .
+S'\notin\operatorname{Ran} L_S .
 $$
 
-Zero is a nonisolated spectral point. The paper concerns longitudinal perturbations. Nonlinear stability, transverse perturbations and zero-temperature limiting states lie outside its scope.
-
-## Contributions and provenance
-
-Zizhuo Wang selected the problem, set the scope to include shocks of arbitrary finite strength and requested reproducible checks. Danus contributed to the reduction and the energy estimates in Sections 1 and 3. OpenAI’s GPT models, working through Codex, developed the main argument, implemented the checks and drafted the paper and appendices. The initiator has not yet independently verified the full argument.
-
-See **Contributions and provenance** on p. 4 and **Acknowledgments** on p. 128 of the [paper](manuscript.pdf).
+Zero is a nonisolated spectral point. Section 17.3.1 explains how a simple zero of the continued unintegrated Evans function is consistent with that fact. The paper treats longitudinal perturbations. Nonlinear stability, transverse perturbations and zero-temperature limiting states lie outside its scope.
 
 ## Reading guide
 
-The preprint and mathematical appendices form one PDF with continuous page numbers.
+The paper and mathematical appendices form one [PDF](manuscript.pdf) with continuous page numbers. Some sections start on a page shared with the preceding section.
 
 | Pages | Contents |
 | --- | --- |
-| 1–5 | Main theorem, proof outline, parameter ranges, contributions and contents |
-| 6–127 | Sections 1–20. The proof is assembled in Section 17, starting on p. 100. |
-| 127–128 | Computational index, acknowledgments and references |
-| 129 | Appendix contents, download link and SHA-256 digest |
-| 130–145 | Mathematical Appendices A–G |
-| 145–153 | Verification guide and index of the files |
+| 1–5 | Main theorem, full-spectrum statement, parameter ranges, contributions and contents |
+| 6–100 | Sections 1–16. Analytical reductions, estimates and parameter coverage |
+| 100–111 | Section 17. Assembly of the proof, the zero-frequency problem, spectrum and resolvent |
+| 111–129 | Sections 18–20. Thermal weights, restrictions of the direct energy method and profile bounds |
+| 129–130 | Computational index, acknowledgments and references |
+| 131 | Appendix contents, download link and verification ZIP digest |
+| 132–147 | Mathematical Appendices A–G |
+| 147–155 | Verification guide and index of the files |
 
-## Reproduce the checks
+## Reproduce the calculations
 
-Extract the [verification archive](verification-v1.0.0.zip) without changing its internal directory structure.
-The programs, inputs, recorded calculations, supporting notes, correction history and single LaTeX project are included.
-The following SHA-256 digest applies to the ZIP as distributed on the release page.
+Download [verification-v1.1.0.zip](verification-v1.1.0.zip) and compare it with [SHA256SUMS.txt](SHA256SUMS.txt). The same archive digest appears on p. 131 of the [paper](manuscript.pdf). Use the named verification ZIP for this check. GitHub also provides automatically generated source archives with a different structure.
 
 ~~~text
-a36974eb140c14175b259dbe0c321947a8faa1015c39cdfc67ce5801e262aaf9  verification-v1.0.0.zip
+5357c8c26f2c95729a6346b2588075288f46f90504e53214c396fdfec5f27e2d  verification-v1.1.0.zip
 ~~~
 
-Open a terminal inside the extracted **ideal-gas-shocks** directory. The short checks use Python 3.10 or later with assertions enabled, PowerShell 7.4 or later and .NET. The recorded runs used Python 3.12, PowerShell 7.6 and .NET 10.
+Extract the ZIP and open a terminal in its **ideal-gas-shocks** directory. The checks use Python 3.10 or later with assertions enabled, PowerShell 7.4 or later and .NET. The recorded checks used Python 3.12, PowerShell 7.6 and .NET 10.
 
 ~~~powershell
 python -B inspect_files.py
 python -B audit/quick.py
 ~~~
 
-The first command checks the file manifest and local links. The second includes this check, compares the archived records and runs 20 auxiliary checks. For a small computation from scratch, use a new directory name.
+The second command includes the file check, compares archived results and runs 22 auxiliary checks plus an integer division audit. To try a small computation from scratch, use a new directory name.
 
 ~~~powershell
 python -B checks/replay.py new-smoke --smoke --jobs 2
 ~~~
 
-For a full replay, read **verification.md** inside the archive first. The complete run takes substantially more computation. **status.md** records the scope of the result and the corrections included in this version.
+A full replay is much more expensive. Read **verification.md** in the archive before starting. The following commands recompute the three modes and compare the recorded results, including the end summaries, grid units and maximum depths.
 
-## Acknowledgments
+~~~powershell
+python -B checks/replay.py new-triple --modes 3 --jobs 6 --threads 2
+python -B checks/compare.py new-triple --modes 3
+python -B audit/revision.py new-triple
+~~~
 
-The initiator gratefully acknowledges the generations of mathematicians who developed the theory of viscous shocks. Particularly relevant are the small-amplitude analysis of Humpherys and Zumbrun, the high-frequency bounds and Evans function computations of Humpherys, Lyng and Zumbrun, and Humpherys’s work on the strong-shock limit. The paper gives the precise references and the scope of each result. The initiator also thanks the people who developed Danus, the GPT models and Codex.
+The verification archive contains the inputs, programs, historical logs, revision summary, mathematical notes and single LaTeX project. **status.md** separates the corrections in v1.1.0 from those already present in v1.0.0.
 
-## Research status
+## Contributions and research status
 
-The paper is circulated for independent mathematical review. The finite calculations have been replayed. Agreement of the records leaves the analytical reductions and their implementation to be checked independently. The complete argument has not been verified by Danus, formalized in Lean or peer reviewed.
+Zizhuo Wang selected the problem, set the scope to include shocks of arbitrary finite strength and requested reproducible checks. Danus contributed to the reduction and the energy estimates in Sections 1 and 3. OpenAI’s GPT models, working through Codex, developed the main argument, implemented the checks and drafted the paper and appendices. The initiator has not yet independently verified the full argument.
 
-When reporting a possible error, please include the version, section or equation number and, for computational issues, the input row and command used.
+GPT models through Codex also participated in the review and revision. The finite computations were rerun. Agreement of the records still leaves the analytical reduction and its implementation open to independent scrutiny. The complete proof has not been peer reviewed, formalized in Lean or verified by Danus. No claim of priority is made.
+
+See **Contributions and provenance** on p. 4 and **Acknowledgments** on p. 130. The initiator gratefully acknowledges the work of the mathematicians who developed the theory of viscous shocks, especially Humpherys and Zumbrun on small shocks, Humpherys, Lyng and Zumbrun on high-frequency bounds and Evans computations, and Humpherys on the strong-shock limit. The initiator also thanks the people who developed Danus, the GPT models and Codex.
+
+When reporting a possible error, please give the version, section or equation number and, for a computation, the input row and command used.
