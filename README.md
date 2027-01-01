@@ -9,6 +9,8 @@ Project initiated by **Zizhuo Wang** · Preprint v1.1.0 · December 2026
 >
 > [Original release](https://github.com/areink/ideal-gas-shock-stability/releases/tag/v1.0.0) · [Original paper](https://github.com/areink/ideal-gas-shock-stability/blob/e3e5d383e13dd4700854999e52c8c0b471596992/manuscript.pdf) · [Errata](ERRATA.md) · [Exact counterexamples](Proposition-20.3.pdf) · [Errata checks](CHECKS.md)
 
+[Hexagon preprint 2612.05829v1](https://hexagonmath.org/2612.05829v1) is based on the revised v1.1.0 release. For a worked example of how a check inherited a missing factor in v1.0.0, see [the walkthrough and contact details for project initiator Zizhuo Wang](https://areink.github.io/en.html#proof).
+
 ## Problem and scope
 
 This preprint proposes a computer-assisted proof for a single smooth, nonconstant Lax shock of family 1 or 3 in the one-dimensional Navier–Stokes–Fourier equations for a calorically perfect ideal gas. The strength may be arbitrarily large but finite. The four material coefficients are positive constants with no restrictions on their ratios. The profile and both endstates have positive specific volume and temperature.
